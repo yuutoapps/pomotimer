@@ -1,0 +1,327 @@
+* {
+    box-sizing: border-box;
+    font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Segoe UI", sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top, #303952, #1e1e2f);
+    color: #f5f5ff;
+}
+
+.app {
+    width: min(520px, 95vw);
+    background: rgba(14, 14, 28, 0.85);
+    border-radius: 24px;
+    padding: 32px 28px 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.9rem;
+}
+
+header p {
+    margin-top: 8px;
+    color: #d0d8ff;
+}
+
+.modes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.mode-btn {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 0;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.12);
+    color: inherit;
+    font-size: 0.95rem;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.mode-btn.active {
+    background: #ff7675;
+    color: #1e1e2f;
+    font-weight: bold;
+    box-shadow: 0 8px 20px rgba(255, 118, 117, 0.35);
+}
+
+.mode-btn:not(.active):hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
+}
+
+.timer {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.time {
+    font-size: clamp(3rem, 15vw, 5rem);
+    letter-spacing: 4px;
+    font-weight: 600;
+}
+
+.session-info {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    color: #d4daf6;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.controls button {
+    flex: 1;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 0;
+    font-size: 1rem;
+    cursor: pointer;
+    color: #0f0f1c;
+    background: #ccd8ff;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.controls button.primary {
+    background: linear-gradient(135deg, #ffaf40, #ff5e57);
+    color: white;
+    font-weight: bold;
+}
+
+.controls button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.tips {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 16px 18px;
+    border-radius: 16px;
+    color: #d6ddff;
+}
+
+.tips h2 {
+    margin-top: 0;
+    font-size: 1.1rem;
+}
+
+.tips ul {
+    padding-left: 18px;
+    margin: 0;
+}
+
+.tips li + li {
+    margin-top: 4px;
+}
+
+.task-config {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 18px;
+    padding: 16px 18px 10px;
+    margin-bottom: 20px;
+}
+
+.task-config .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.task-config label {
+    font-weight: 600;
+    color: #f7f7ff;
+    font-size: 0.95rem;
+}
+
+.task-config input[type="text"],
+.task-config input[type="number"] {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.15);
+    color: inherit;
+    font-size: 1rem;
+}
+
+.task-config input:focus {
+    outline: 2px solid rgba(255, 118, 117, 0.7);
+}
+
+.custom-times h2 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    color: #d0d8ff;
+}
+
+.time-inputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+.time-inputs label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-weight: 500;
+    color: #dfe6ff;
+}
+
+.records {
+    margin-top: 24px;
+    display: grid;
+    gap: 18px;
+}
+
+.log,
+.graphs {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 18px;
+    padding: 18px 20px;
+}
+
+.log ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.log li {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.log li:last-child {
+    border-bottom: none;
+}
+
+.log strong {
+    color: #ffdb8b;
+}
+
+.ghost {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: transparent;
+    color: inherit;
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.ghost:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.graphs h3 {
+    margin-bottom: 8px;
+    font-size: 1rem;
+    color: #d0d8ff;
+}
+
+.graph {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+    gap: 8px;
+    align-items: end;
+    height: 140px;
+    margin-bottom: 18px;
+}
+
+.graph-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.graph-block:last-child .graph {
+    margin-bottom: 0;
+}
+
+.graph .bar {
+    width: 100%;
+    background: linear-gradient(135deg, #74b9ff, #a29bfe);
+    border-radius: 10px 10px 4px 4px;
+    position: relative;
+    min-height: 4px;
+}
+
+.graph .bar span {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.graph .label {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #cdd5ff;
+}
+
+.seo-content {
+    margin-top: 22px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 18px 18px;
+    border-radius: 18px;
+    color: #d6ddff;
+}
+
+.seo-content h2 {
+    margin: 0 0 10px;
+    font-size: 1.1rem;
+}
+
+.seo-content h3 {
+    margin: 14px 0 6px;
+    font-size: 1rem;
+    color: #d0d8ff;
+}
+
+.seo-content ul {
+    padding-left: 18px;
+}
+
+.seo-content li + li {
+    margin-top: 6px;
+}
+
+@media (min-width: 720px) {
+    .records {
+        grid-template-columns: 1fr 1fr;
+    }
+}

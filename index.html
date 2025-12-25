@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>広告控えめのポモドーロタイマー｜作業記録・集中時間グラフ付き（無料）</title>
+    <meta name="description" content="広告控えめでシンプルな無料ポモドーロタイマー。タスク名入力、カスタム時間設定、作業記録、直近7日/4週の集中時間グラフに対応。データはブラウザにローカル保存。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="canonical" href="https://pomotimer.jp/">
+
+    <meta property="og:title" content="広告控えめのポモドーロタイマー｜作業記録・集中時間グラフ付き（無料）">
+    <meta property="og:description" content="タスク名入力、カスタム時間設定、作業記録、直近7日/4週の集中時間グラフ。記録と設定はローカル保存で登録不要。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pomotimer.jp/">
+    <meta property="og:image" content="https://pomotimer.jp/ogp.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="ico-192.png">
+
+</head>
+<body>
+    <main class="app">
+        <header>
+            <h1>ポモドーロタイマー</h1>
+            <p>25分集中 + 5分休憩を繰り返して、集中力を最大化しましょう。</p>
+        </header>
+
+        <section class="modes" role="tablist" aria-label="ポモドーロモード">
+            <button class="mode-btn active" data-mode="pomodoro" role="tab">ポモドーロ</button>
+            <button class="mode-btn" data-mode="short" role="tab">ショートブレイク</button>
+            <button class="mode-btn" data-mode="long" role="tab">ロングブレイク</button>
+        </section>
+
+        <section class="task-config">
+            <div class="field">
+                <label for="task-name">タスク名</label>
+                <input type="text" id="task-name" placeholder="例: 設計レビュー" autocomplete="off">
+            </div>
+            <div class="custom-times">
+                <h2>カスタム時間設定（分）</h2>
+                <div class="time-inputs">
+                    <label>ポモドーロ
+                        <input type="number" id="pomodoro-length" min="1" max="120" step="1">
+                    </label>
+                    <label>ショートブレイク
+                        <input type="number" id="short-length" min="1" max="60" step="1">
+                    </label>
+                    <label>ロングブレイク
+                        <input type="number" id="long-length" min="1" max="90" step="1">
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <section class="timer" aria-live="polite">
+            <div id="time-display" class="time">25:00</div>
+            <div class="session-info">
+                <span>セッション: <strong id="session-count">1</strong></span>
+                <span>残りラウンド: <strong id="rounds-left">4</strong></span>
+            </div>
+        </section>
+
+        <section class="controls">
+            <button id="start-pause" class="primary">スタート</button>
+            <button id="reset">リセット</button>
+            <button id="skip">次へ</button>
+        </section>
+
+        <section class="tips">
+            <h2>使い方</h2>
+            <ul>
+                <li>スタートするとカウントダウンが始まります。</li>
+                <li>4回のポモドーロ後にロングブレイクが入ります。</li>
+                <li>「次へ」でモードを手動で進めることもできます。</li>
+                <li>作業記録や設定はブラウザに保存されます。</li>
+            </ul>
+        </section>
+
+        <section class="records">
+            <div class="log">
+                <h2>作業記録</h2>
+                <ul id="work-log" aria-live="polite"></ul>
+                <button id="clear-log" class="ghost">記録をリセット</button>
+            </div>
+            <div class="graphs">
+                <h2>集中時間グラフ</h2>
+                <div class="graph-block">
+                    <h3>直近7日（日別）</h3>
+                    <div id="daily-graph" class="graph" role="img" aria-label="直近7日の集中時間の棒グラフ"></div>
+                </div>
+                <div class="graph-block">
+                    <h3>直近4週（週別）</h3>
+                    <div id="weekly-graph" class="graph" role="img" aria-label="直近4週間の集中時間の棒グラフ"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seo-content" aria-label="ポモドーロの解説">
+            <h2>広告控えめ・シンプルなポモドーロタイマー（無料）</h2>
+            <p>
+                このポモドーロタイマーは、25分集中+5分休憩を自動で繰り返す「ポモドーロテクニック」を、
+                できるだけシンプルに実行できるように作った無料ツールです。登録不要で、すぐに使えます。
+            </p>
+
+            <h2>ポモドーロテクニックとは？</h2>
+            <p>
+                ポモドーロテクニックは、短い集中と休憩を区切って繰り返すことで集中力を保ちやすくする時間管理法です。
+                勉強、受験対策、資格学習、プログラミング、在宅ワークなど、幅広い作業で活用されています。
+            </p>
+
+            <h2>このポモドーロタイマーの特徴</h2>
+            <ul>
+                <li>タスク名を入れて作業を記録できる</li>
+                <li>集中時間・休憩時間を自分好みにカスタムできる</li>
+                <li>作業履歴と集中時間グラフ（直近7日/4週）で振り返れる</li>
+                <li>記録と設定はブラウザにローカル保存（この端末内で完結）</li>
+            </ul>
+
+            <h2>こんな人におすすめ</h2>
+            <ul>
+                <li>大学生・受験生・資格勉強で集中を習慣化したい</li>
+                <li>広告が多いタイマーが苦手で、静かに集中したい</li>
+                <li>作業の記録を残して、続けた実感を見える化したい</li>
+            </ul>
+
+            <h2>よくある質問</h2>
+            <h3>記録はどこに保存されますか？</h3>
+            <p>作業記録や設定はブラウザに保存されます。端末やブラウザを変えると引き継がれません。</p>
+
+            <h3>おすすめの時間設定は？</h3>
+            <p>迷ったら「25分集中+5分休憩」がおすすめです。疲れやすい場合は「20分+5分」から試すのも有効です。</p>
+        </section>
+    <p style="text-align:center; font-size:0.85rem; opacity:0.8;">
+    <a href="/privacy.html">プライバシーポリシー</a>
+    </p>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
